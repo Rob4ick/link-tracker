@@ -1,7 +1,9 @@
 package backend.academy.bot.telegram;
 
+import backend.academy.bot.ChatState;
 import backend.academy.bot.client.MyHttpClient;
 import backend.academy.bot.config.BotConfig;
+import backend.academy.bot.models.Link;
 import backend.academy.bot.telegram.commands.Command;
 import backend.academy.bot.telegram.commands.HelpCommand;
 import backend.academy.bot.telegram.commands.ListCommand;
@@ -13,7 +15,8 @@ import com.pengrad.telegrambot.UpdatesListener;
 import com.pengrad.telegrambot.model.Update;
 import com.pengrad.telegrambot.request.SendMessage;
 import jakarta.annotation.PostConstruct;
-import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.jetbrains.annotations.NotNull;
@@ -26,7 +29,8 @@ public class MyTelegramBot {
     private final BotConfig botConfig;
     private TelegramBot bot;
     private CommandManager manager;
-
+    private HashMap<Long, ChatState> chatStates = new HashMap<>();
+    private HashMap<Long, Link> urls = new HashMap<>();
 
     @PostConstruct
     public void init() {
@@ -56,15 +60,51 @@ public class MyTelegramBot {
 
         log.info("Получено сообщение: {} от {}", text, chatId);
 
-        String[] args = text.split(" ");
-        Command command = manager.commands().get(args[0]);
+        ChatState currentState = chatStates.getOrDefault(chatId, ChatState.DEFAULT);
 
-        if (command == null) {
-            bot.execute(new SendMessage(chatId, "Комманда не найдена"));
-        }
-        else {
-            command.execute(chatId, bot, httpClient, Arrays.stream(args).skip(1).toArray(String[]::new));
+        if (currentState == ChatState.DEFAULT) {
+            String[] args = text.split(" ");
+            Command command = manager.commands().get(args[0]);
+
+            if (command == null) {
+                bot.execute(new SendMessage(chatId, "Комманда не найдена"));
+            } else {
+                if (command instanceof TrackCommand) {
+                    chatStates.put(chatId, ChatState.TRACK_AWAITING_URL);
+                    urls.put(chatId, new Link());
+                    bot.execute(new SendMessage(chatId, "Введите URL:"));
+                } else if (command instanceof UntrackCommand) {
+                    chatStates.put(chatId, ChatState.UNTRACK_AWAITING_URL);
+                    urls.put(chatId, new Link());
+                    bot.execute(new SendMessage(chatId, "Введите URL"));
+                } else {
+                    command.execute(chatId, bot, httpClient, null);
+                }
+            }
+        } else if (currentState == ChatState.TRACK_AWAITING_URL) {
+
+            chatStates.put(chatId, ChatState.AWAITING_TAGS);
+            urls.get(chatId).url(text);
+            bot.execute(new SendMessage(chatId, "URL получен. Теперь введите теги:"));
+
+        } else if (currentState == ChatState.AWAITING_TAGS) {
+
+            chatStates.put(chatId, ChatState.AWAITING_FILTERS);
+            urls.get(chatId).tags(List.of(text.split(" ")));
+            bot.execute(new SendMessage(chatId, "Теги получены. Теперь введите фильтры:"));
+
+        } else if (currentState == ChatState.AWAITING_FILTERS) {
+
+            chatStates.put(chatId, ChatState.DEFAULT);
+            urls.get(chatId).filters(List.of(text.split(" ")));
+            Command command = new TrackCommand();
+            command.execute(chatId, bot, httpClient, urls.get(chatId));
+
+        } else if (currentState == ChatState.UNTRACK_AWAITING_URL) {
+            chatStates.put(chatId, ChatState.DEFAULT);
+            urls.get(chatId).url(text);
+            Command command = new UntrackCommand();
+            command.execute(chatId, bot, httpClient, urls.get(chatId));
         }
     }
 }
-
