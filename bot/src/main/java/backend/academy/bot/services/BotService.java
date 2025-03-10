@@ -5,8 +5,5 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class BotService {
-    public void processUpdate(MyUpdate myUpdate) {
-
-    }
+    public void processUpdate(MyUpdate myUpdate) {}
 }
-

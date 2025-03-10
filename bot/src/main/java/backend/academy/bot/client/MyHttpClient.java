@@ -18,76 +18,67 @@ public class MyHttpClient {
     private final WebClient webClient;
 
     public MyHttpClient() {
-        this.webClient = WebClient.builder()
-            .baseUrl("http://localhost:8081")
-            .build();
+        this.webClient = WebClient.builder().baseUrl("http://localhost:8081").build();
     }
 
     public void userRegistration(long id) {
-        webClient.post()
-            .uri("/tg-chat/{id}", id)
-            .retrieve()
-            .onStatus(HttpStatusCode::is4xxClientError, response ->
-                response.bodyToMono(ApiErrorResponse.class)
-                    .flatMap(error -> Mono.error(new ApiException(error)))
-            )
-            .bodyToMono(Void.class)
-            .block();
+        webClient
+                .post()
+                .uri("/tg-chat/{id}", id)
+                .retrieve()
+                .onStatus(HttpStatusCode::is4xxClientError, response -> response.bodyToMono(ApiErrorResponse.class)
+                        .flatMap(error -> Mono.error(new ApiException(error))))
+                .bodyToMono(Void.class)
+                .block();
     }
 
     public void deleteUser(long id) {
-        webClient.delete()
-            .uri("/tg-chat/{id}", id)
-            .retrieve()
-            .onStatus(HttpStatusCode::is4xxClientError, response ->
-                response.bodyToMono(ApiErrorResponse.class)
-                    .flatMap(error -> Mono.error(new ApiException(error)))
-            )
-            .bodyToMono(Void.class)
-            .block();
+        webClient
+                .delete()
+                .uri("/tg-chat/{id}", id)
+                .retrieve()
+                .onStatus(HttpStatusCode::is4xxClientError, response -> response.bodyToMono(ApiErrorResponse.class)
+                        .flatMap(error -> Mono.error(new ApiException(error))))
+                .bodyToMono(Void.class)
+                .block();
     }
 
     public ListLinksResponse getAllLinks(Long tgChatId) {
-        return webClient.get()
-            .uri("/links")
-            .header("Tg-Chat-Id", String.valueOf(tgChatId))
-            .retrieve()
-            .onStatus(HttpStatusCode::is4xxClientError, response ->
-                response.bodyToMono(ApiErrorResponse.class)
-                    .flatMap(error -> Mono.error(new ApiException(error)))
-            )
-            .bodyToMono(ListLinksResponse.class)
-            .block();
+        return webClient
+                .get()
+                .uri("/links")
+                .header("Tg-Chat-Id", String.valueOf(tgChatId))
+                .retrieve()
+                .onStatus(HttpStatusCode::is4xxClientError, response -> response.bodyToMono(ApiErrorResponse.class)
+                        .flatMap(error -> Mono.error(new ApiException(error))))
+                .bodyToMono(ListLinksResponse.class)
+                .block();
     }
 
     public LinkResponse addLinkTracking(Long tgChatId, AddLinkRequest addLinkRequest) {
         return webClient
-            .method(HttpMethod.POST)
-            .uri("/links")
-            .header("Tg-Chat-Id", String.valueOf(tgChatId))
-            .contentType(MediaType.APPLICATION_JSON)
-            .bodyValue(addLinkRequest)
-            .retrieve()
-            .onStatus(HttpStatusCode::is4xxClientError, response ->
-                response.bodyToMono(ApiErrorResponse.class)
-                    .flatMap(error -> Mono.error(new ApiException(error)))
-            )
-            .bodyToMono(LinkResponse.class)
-            .block();
+                .method(HttpMethod.POST)
+                .uri("/links")
+                .header("Tg-Chat-Id", String.valueOf(tgChatId))
+                .contentType(MediaType.APPLICATION_JSON)
+                .bodyValue(addLinkRequest)
+                .retrieve()
+                .onStatus(HttpStatusCode::is4xxClientError, response -> response.bodyToMono(ApiErrorResponse.class)
+                        .flatMap(error -> Mono.error(new ApiException(error))))
+                .bodyToMono(LinkResponse.class)
+                .block();
     }
 
     public LinkResponse removeLink(Long tgChatId, RemoveLinkRequest link) {
         return webClient
-            .method(HttpMethod.DELETE)
-            .uri("/links")
-            .header("Tg-Chat-Id", String.valueOf(tgChatId))
-            .bodyValue(link)
-            .retrieve()
-            .onStatus(HttpStatusCode::is4xxClientError, response ->
-                response.bodyToMono(ApiErrorResponse.class)
-                    .flatMap(error -> Mono.error(new ApiException(error)))
-            )
-            .bodyToMono(LinkResponse.class)
-            .block();
+                .method(HttpMethod.DELETE)
+                .uri("/links")
+                .header("Tg-Chat-Id", String.valueOf(tgChatId))
+                .bodyValue(link)
+                .retrieve()
+                .onStatus(HttpStatusCode::is4xxClientError, response -> response.bodyToMono(ApiErrorResponse.class)
+                        .flatMap(error -> Mono.error(new ApiException(error))))
+                .bodyToMono(LinkResponse.class)
+                .block();
     }
 }

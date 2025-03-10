@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 @Slf4j
 @RestController
 @RequiredArgsConstructor(onConstructor_ = {@Autowired})
-public class BotController{
+public class BotController {
     private final BotService botService;
 
     @PostMapping("/updates")
