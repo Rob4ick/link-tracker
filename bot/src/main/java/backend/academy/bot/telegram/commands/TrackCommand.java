@@ -1,11 +1,11 @@
 package backend.academy.bot.telegram.commands;
 
 import backend.academy.bot.client.MyHttpClient;
+import backend.academy.bot.models.Link;
 import backend.academy.dto.AddLinkRequest;
 import backend.academy.exceptions.ApiException;
 import com.pengrad.telegrambot.TelegramBot;
 import com.pengrad.telegrambot.request.SendMessage;
-import java.util.List;
 
 public class TrackCommand extends Command {
     public TrackCommand() {
@@ -13,12 +13,11 @@ public class TrackCommand extends Command {
     }
 
     @Override
-    public void execute(Long chatId, TelegramBot bot, MyHttpClient httpClient, String[] args) {
+    public void execute(Long chatId, TelegramBot bot, MyHttpClient httpClient, Link link) {
         try {
-            checkSize(1, args);
-            AddLinkRequest link = new AddLinkRequest(args[0], null, null);
+            AddLinkRequest request = new AddLinkRequest(link.url(), link.tags(), link.filters());
 
-            httpClient.addLinkTracking(chatId, link);
+            httpClient.addLinkTracking(chatId, request);
             bot.execute(new SendMessage(chatId, "Ссылка успешно добавлена"));
         } catch (ApiException e) {
             bot.execute(new SendMessage(chatId, "Ссылка не поддерживается"));
