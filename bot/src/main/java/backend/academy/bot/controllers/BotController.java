@@ -1,7 +1,7 @@
 package backend.academy.bot.controllers;
 
-import backend.academy.bot.models.MyUpdate;
 import backend.academy.bot.services.BotService;
+import backend.academy.dto.LinkUpdate;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -19,7 +19,7 @@ public class BotController {
     private final BotService botService;
 
     @PostMapping("/updates")
-    public ResponseEntity<?> handleUpdates(@Valid @RequestBody MyUpdate update) {
+    public ResponseEntity<?> handleUpdates(@Valid @RequestBody LinkUpdate update) {
         log.info(update.toString());
         botService.processUpdate(update);
         return new ResponseEntity<>(HttpStatus.OK);
