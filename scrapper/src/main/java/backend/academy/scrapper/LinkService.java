@@ -3,6 +3,7 @@ package backend.academy.scrapper;
 import backend.academy.dto.AddLinkRequest;
 import backend.academy.dto.LinkResponse;
 import backend.academy.dto.RemoveLinkRequest;
+import backend.academy.scrapper.client.gitHub.GitHubClient;
 import backend.academy.scrapper.repository.LinksRepository;
 import backend.academy.scrapper.repository.SubscriptionRepository;
 import java.util.List;
@@ -14,6 +15,7 @@ import org.springframework.stereotype.Service;
 public class LinkService {
     private final LinksRepository linksRepository;
     private final SubscriptionRepository subscriptionRepository;
+    private final GitHubClient gitHubClient;
 
     public void deleteLink(Long id, RemoveLinkRequest link) {
         try {
@@ -29,6 +31,7 @@ public class LinkService {
     }
 
     public LinkResponse postLink(Long id, AddLinkRequest addLinkRequest) {
+        gitHubClient.isRepoAvailable(addLinkRequest.link());
         LinkResponse newLink =
                 new LinkResponse(id, addLinkRequest.link(), addLinkRequest.tags(), addLinkRequest.filters());
 
