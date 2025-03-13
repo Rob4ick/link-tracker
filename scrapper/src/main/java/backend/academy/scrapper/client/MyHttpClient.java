@@ -14,7 +14,7 @@ public class MyHttpClient {
     private static final String BASE_URL = "http://localhost:8080/updates";
     private final WebClient webClient;
 
-    public boolean sendUpdate(LinkUpdate linkUpdate) {
+    public void sendUpdate(LinkUpdate linkUpdate) {
         log.atInfo().log("Sending update link " + linkUpdate);
         webClient
                 .method(HttpMethod.POST)
@@ -23,6 +23,5 @@ public class MyHttpClient {
                 .retrieve()
                 .bodyToMono(Void.class)
                 .block();
-        return true;
     }
 }
