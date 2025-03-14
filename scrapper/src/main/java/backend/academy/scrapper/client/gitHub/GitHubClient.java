@@ -6,13 +6,11 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.reactive.function.client.WebClient;
-import reactor.core.publisher.Mono;
 
 @Service
 @AllArgsConstructor
@@ -45,13 +43,21 @@ public class GitHubClient {
         return matcher.matches();
     }
 
-    public void isRepoAvailable(String url) {
-        webClient.get()
-            .uri(convertToApiUrl(url))
-            .header(HttpHeaders.AUTHORIZATION, "Bearer " + config.githubToken())
-            .retrieve().onStatus(HttpStatusCode::is4xxClientError, response -> {throw new NullPointerException("Нет доступа или несуществующая ссылка(");})
-            .bodyToMono(Void.class)
-            .block();
+    public boolean isRepoAvailable(String url) {
+        if (parse(url)) {
+            webClient
+                    .get()
+                    .uri(convertToApiUrl(url))
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer " + config.githubToken())
+                    .retrieve()
+                    .onStatus(HttpStatusCode::is4xxClientError, response -> {
+                        throw new NullPointerException("Нет доступа или несуществующая ссылка(");
+                    })
+                    .bodyToMono(Void.class)
+                    .block();
+            return true;
+        }
+        return false;
     }
 
     private String convertToApiUrl(String url) {
