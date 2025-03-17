@@ -12,14 +12,18 @@ import backend.academy.bot.telegram.commands.TrackCommand;
 import backend.academy.bot.telegram.commands.UntrackCommand;
 import com.pengrad.telegrambot.TelegramBot;
 import com.pengrad.telegrambot.UpdatesListener;
+import com.pengrad.telegrambot.model.BotCommand;
 import com.pengrad.telegrambot.model.Update;
 import com.pengrad.telegrambot.request.SendMessage;
+import com.pengrad.telegrambot.request.SetMyCommands;
 import jakarta.annotation.PostConstruct;
 import java.util.HashMap;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.jetbrains.annotations.NotNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 @Slf4j
@@ -32,10 +36,13 @@ public class MyTelegramBot {
     private HashMap<Long, ChatState> chatStates = new HashMap<>();
     private HashMap<Long, Link> urls = new HashMap<>();
 
+    private static final Logger logger = LoggerFactory.getLogger(MyTelegramBot.class);
+
     @PostConstruct
     public void init() {
-        log.info("Запуск Telegram-бота...");
+        logger.info("Запуск Telegram-бота...");
         this.bot = new TelegramBot(botConfig.telegramToken());
+
         this.manager = new CommandManager();
 
         manager.addCommand(new HelpCommand(manager));
@@ -43,6 +50,10 @@ public class MyTelegramBot {
         manager.addCommand(new ListCommand());
         manager.addCommand(new TrackCommand());
         manager.addCommand(new UntrackCommand());
+
+        BotCommand[] botCommands = ListBotCommand.getCommandList(manager);
+        SetMyCommands setMyCommands = new SetMyCommands(botCommands);
+        bot.execute(setMyCommands);
 
         bot.setUpdatesListener(updates -> {
             for (Update update : updates) {
@@ -58,7 +69,7 @@ public class MyTelegramBot {
         long chatId = update.message().chat().id();
         String text = update.message().text();
 
-        log.info("Получено сообщение: {} от {}", text, chatId);
+        logger.info("Получено сообщение: {} от {}", text, chatId);
 
         ChatState currentState = chatStates.getOrDefault(chatId, ChatState.DEFAULT);
 
@@ -70,13 +81,17 @@ public class MyTelegramBot {
                 bot.execute(new SendMessage(chatId, "Комманда не найдена"));
             } else {
                 if (command instanceof TrackCommand) {
+
                     chatStates.put(chatId, ChatState.TRACK_AWAITING_URL);
                     urls.put(chatId, new Link());
                     bot.execute(new SendMessage(chatId, "Введите URL:"));
+
                 } else if (command instanceof UntrackCommand) {
+
                     chatStates.put(chatId, ChatState.UNTRACK_AWAITING_URL);
                     urls.put(chatId, new Link());
                     bot.execute(new SendMessage(chatId, "Введите URL"));
+
                 } else {
                     command.execute(chatId, bot, httpClient, null);
                 }
@@ -101,10 +116,12 @@ public class MyTelegramBot {
             command.execute(chatId, bot, httpClient, urls.get(chatId));
 
         } else if (currentState == ChatState.UNTRACK_AWAITING_URL) {
+
             chatStates.put(chatId, ChatState.DEFAULT);
             urls.get(chatId).url(text);
             Command command = new UntrackCommand();
             command.execute(chatId, bot, httpClient, urls.get(chatId));
+
         }
     }
 }
