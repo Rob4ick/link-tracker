@@ -35,12 +35,11 @@ public class LinkService {
     public LinkResponse postLink(Long id, AddLinkRequest addLinkRequest) {
         if (gitHubClient.isRepoAvailable(addLinkRequest.link())
                 || stackOverflowClient.isRepoAvailable(addLinkRequest.link())) {
-            gitHubClient.isRepoAvailable(addLinkRequest.link());
             LinkResponse newLink =
                     new LinkResponse(id, addLinkRequest.link(), addLinkRequest.tags(), addLinkRequest.filters());
 
-            subscriptionRepository.postLink(newLink);
             linksRepository.addLink(newLink);
+            subscriptionRepository.postLink(newLink);
 
             return newLink;
         } else {

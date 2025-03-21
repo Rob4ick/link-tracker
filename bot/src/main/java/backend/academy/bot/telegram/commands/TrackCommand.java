@@ -20,9 +20,7 @@ public class TrackCommand extends Command {
             httpClient.addLinkTracking(chatId, request);
             bot.execute(new SendMessage(chatId, "Ссылка успешно добавлена"));
         } catch (ApiException e) {
-            bot.execute(new SendMessage(chatId, "Ссылка не поддерживается"));
-        } catch (IllegalArgumentException e) {
-            bot.execute(new SendMessage(chatId, e.getMessage()));
+            bot.execute(new SendMessage(chatId, e.apiErrorResponse().description()));
         }
     }
 }
