@@ -19,29 +19,38 @@ import com.pengrad.telegrambot.request.SetMyCommands;
 import jakarta.annotation.PostConstruct;
 import java.util.HashMap;
 import java.util.List;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
+import org.springframework.web.reactive.function.client.WebClientRequestException;
 
 @Slf4j
 @Component
 @RequiredArgsConstructor
 public class MyTelegramBot {
     private final BotConfig botConfig;
+    @Setter
     private TelegramBot bot;
+    @Getter
     private CommandManager manager;
-    private HashMap<Long, ChatState> chatStates = new HashMap<>();
-    private HashMap<Long, Link> urls = new HashMap<>();
+    @Setter
+    private MyHttpClient httpClient = new MyHttpClient();
+    private final HashMap<Long, ChatState> chatStates = new HashMap<>();
+    private final HashMap<Long, Link> urls = new HashMap<>();
 
     private static final Logger logger = LoggerFactory.getLogger(MyTelegramBot.class);
 
     @PostConstruct
     public void init() {
-        logger.info("Запуск Telegram-бота...");
-        this.bot = new TelegramBot(botConfig.telegramToken());
+        if (this.bot == null) {
+            logger.info("Запуск Telegram-бота...");
+            this.bot = new TelegramBot(botConfig.telegramToken());
+        }
 
         this.manager = new CommandManager();
 
@@ -57,15 +66,18 @@ public class MyTelegramBot {
 
         bot.setUpdatesListener(updates -> {
             for (Update update : updates) {
-                handleMessage(update);
+                try {
+                    handleMessage(update);
+                } catch (WebClientRequestException e) {
+                    long chatId = update.message().chat().id();
+                    bot.execute(new SendMessage(chatId, "Сервер сейчас недоступен, попробуйте чуть позже"));
+                }
             }
             return UpdatesListener.CONFIRMED_UPDATES_ALL;
         });
     }
 
-    private void handleMessage(@NotNull Update update) {
-        MyHttpClient httpClient = new MyHttpClient();
-
+    public void handleMessage(@NotNull Update update) {
         long chatId = update.message().chat().id();
         String text = update.message().text();
 
@@ -78,7 +90,9 @@ public class MyTelegramBot {
             Command command = manager.commands().get(args[0]);
 
             if (command == null) {
-                bot.execute(new SendMessage(chatId, "Комманда не найдена"));
+                logger.info("Команда не найдена: {}", text);
+                logger.info("id: {}", chatId);
+                bot.execute(new SendMessage(chatId, "Команда не найдена"));
             } else {
                 if (command instanceof TrackCommand) {
 
