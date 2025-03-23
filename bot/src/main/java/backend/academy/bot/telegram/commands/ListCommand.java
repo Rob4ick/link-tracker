@@ -1,6 +1,6 @@
 package backend.academy.bot.telegram.commands;
 
-import backend.academy.bot.client.MyHttpClient;
+import backend.academy.bot.client.BotClient;
 import backend.academy.bot.models.Link;
 import backend.academy.dto.LinkResponse;
 import backend.academy.dto.ListLinksResponse;
@@ -13,7 +13,7 @@ public class ListCommand extends Command {
     }
 
     @Override
-    public void execute(Long chatId, TelegramBot bot, MyHttpClient httpClient, Link l) {
+    public void execute(Long chatId, TelegramBot bot, BotClient httpClient, Link l) {
         try {
             ListLinksResponse response = httpClient.getAllLinks(chatId);
 

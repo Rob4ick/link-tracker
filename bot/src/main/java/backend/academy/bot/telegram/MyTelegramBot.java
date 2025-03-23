@@ -1,7 +1,7 @@
 package backend.academy.bot.telegram;
 
 import backend.academy.bot.ChatState;
-import backend.academy.bot.client.MyHttpClient;
+import backend.academy.bot.client.BotClient;
 import backend.academy.bot.config.BotConfig;
 import backend.academy.bot.models.Link;
 import backend.academy.bot.telegram.commands.Command;
@@ -34,12 +34,16 @@ import org.springframework.web.reactive.function.client.WebClientRequestExceptio
 @RequiredArgsConstructor
 public class MyTelegramBot {
     private final BotConfig botConfig;
+
     @Setter
     private TelegramBot bot;
+
     @Getter
     private CommandManager manager;
+
     @Setter
-    private MyHttpClient httpClient = new MyHttpClient();
+    private BotClient httpClient = new BotClient();
+
     private final HashMap<Long, ChatState> chatStates = new HashMap<>();
     private final HashMap<Long, Link> urls = new HashMap<>();
 
@@ -135,7 +139,6 @@ public class MyTelegramBot {
             urls.get(chatId).url(text);
             Command command = new UntrackCommand();
             command.execute(chatId, bot, httpClient, urls.get(chatId));
-
         }
     }
 }

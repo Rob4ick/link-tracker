@@ -1,6 +1,6 @@
 package backend.academy.bot.telegram.commands;
 
-import backend.academy.bot.client.MyHttpClient;
+import backend.academy.bot.client.BotClient;
 import backend.academy.bot.models.Link;
 import backend.academy.bot.telegram.CommandManager;
 import com.pengrad.telegrambot.TelegramBot;
@@ -15,7 +15,7 @@ public class HelpCommand extends Command {
     }
 
     @Override
-    public void execute(Long chatId, TelegramBot bot, MyHttpClient httpClient, Link link) {
+    public void execute(Long chatId, TelegramBot bot, BotClient httpClient, Link link) {
         try {
             StringBuilder message = new StringBuilder();
 

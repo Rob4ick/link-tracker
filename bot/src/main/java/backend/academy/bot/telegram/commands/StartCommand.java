@@ -1,6 +1,6 @@
 package backend.academy.bot.telegram.commands;
 
-import backend.academy.bot.client.MyHttpClient;
+import backend.academy.bot.client.BotClient;
 import backend.academy.bot.models.Link;
 import backend.academy.exceptions.ApiException;
 import com.pengrad.telegrambot.TelegramBot;
@@ -14,7 +14,7 @@ public class StartCommand extends Command {
     }
 
     @Override
-    public void execute(Long chatId, TelegramBot bot, MyHttpClient httpClient, Link link) {
+    public void execute(Long chatId, TelegramBot bot, BotClient httpClient, Link link) {
         String HELLO_MESSAGE = "Привет, это бот для отслеживания ссылок."
                 + " Вы успешно зарегистрированы. Для справки по командам введите /help";
         SendMessage message = new SendMessage(chatId, HELLO_MESSAGE);

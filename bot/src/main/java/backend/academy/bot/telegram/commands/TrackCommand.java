@@ -1,6 +1,6 @@
 package backend.academy.bot.telegram.commands;
 
-import backend.academy.bot.client.MyHttpClient;
+import backend.academy.bot.client.BotClient;
 import backend.academy.bot.models.Link;
 import backend.academy.dto.AddLinkRequest;
 import backend.academy.exceptions.ApiException;
@@ -13,7 +13,7 @@ public class TrackCommand extends Command {
     }
 
     @Override
-    public void execute(Long chatId, TelegramBot bot, MyHttpClient httpClient, Link link) {
+    public void execute(Long chatId, TelegramBot bot, BotClient httpClient, Link link) {
         try {
             AddLinkRequest request = new AddLinkRequest(link.url(), link.tags(), link.filters());
 

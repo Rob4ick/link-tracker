@@ -14,10 +14,10 @@ import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 
 @Service
-public class MyHttpClient {
+public class BotClient {
     private final WebClient webClient;
 
-    public MyHttpClient() {
+    public BotClient() {
         this.webClient = WebClient.builder().baseUrl("http://localhost:8081").build();
     }
 

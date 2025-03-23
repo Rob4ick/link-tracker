@@ -1,6 +1,6 @@
 package backend.academy.bot.telegram.commands;
 
-import backend.academy.bot.client.MyHttpClient;
+import backend.academy.bot.client.BotClient;
 import backend.academy.bot.models.Link;
 import backend.academy.dto.ApiErrorResponse;
 import backend.academy.dto.LinkResponse;
@@ -18,7 +18,7 @@ public class UntrackCommand extends Command {
     }
 
     @Override
-    public void execute(Long chatId, TelegramBot bot, MyHttpClient httpClient, Link link) {
+    public void execute(Long chatId, TelegramBot bot, BotClient httpClient, Link link) {
         try {
             LinkResponse response = httpClient.removeLink(chatId, new RemoveLinkRequest(link.url()));
             bot.execute(new SendMessage(chatId, "Ссылка успешно убрана"));
