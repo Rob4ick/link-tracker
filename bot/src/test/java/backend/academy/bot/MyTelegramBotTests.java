@@ -3,7 +3,8 @@ package backend.academy.bot;
 import static org.junit.Assert.assertEquals;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-import backend.academy.bot.client.MyHttpClient;
+
+import backend.academy.bot.client.BotClient;
 import backend.academy.bot.config.BotConfig;
 import backend.academy.bot.telegram.MyTelegramBot;
 import com.pengrad.telegrambot.TelegramBot;
@@ -27,12 +28,12 @@ public class MyTelegramBotTests {
     private Update updateMock;
     private Message messageMock;
     private Chat chatMock;
-    private MyHttpClient httpClientMock;
+    private BotClient httpClientMock;
 
     @BeforeEach
     void setUp() {
         botMock = Mockito.mock(TelegramBot.class);
-        httpClientMock = Mockito.mock(MyHttpClient.class);
+        httpClientMock = Mockito.mock(BotClient.class);
 
         Mockito.doNothing().when(botMock).setUpdatesListener(Mockito.any(UpdatesListener.class));
 
@@ -79,7 +80,8 @@ public class MyTelegramBotTests {
         SendMessage sentMessage = sendMessageCaptor.getValue();
 
         assertEquals(12345L, sentMessage.getParameters().get("chat_id"));
-        assertEquals("Привет, это бот для отслеживания ссылок. Вы успешно зарегистрированы. Для справки по командам введите /help",
-            sentMessage.getParameters().get("text"));
+        assertEquals(
+                "Привет, это бот для отслеживания ссылок. Вы успешно зарегистрированы. Для справки по командам введите /help",
+                sentMessage.getParameters().get("text"));
     }
 }
