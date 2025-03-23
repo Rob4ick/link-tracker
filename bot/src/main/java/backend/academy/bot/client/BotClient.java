@@ -6,6 +6,7 @@ import backend.academy.dto.LinkResponse;
 import backend.academy.dto.ListLinksResponse;
 import backend.academy.dto.RemoveLinkRequest;
 import backend.academy.exceptions.ApiException;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.MediaType;
@@ -15,16 +16,23 @@ import reactor.core.publisher.Mono;
 
 @Service
 public class BotClient {
+    @Value("${bot-client.base-url}")
+    private String baseUrl;
+
     private final WebClient webClient;
 
+    private final String URL = "/tg-chat/{id}";
+    private final String LINKS = "/links";
+    private final String HEADER = "Tg-Chat-Id";
+
     public BotClient() {
-        this.webClient = WebClient.builder().baseUrl("http://localhost:8081").build();
+        this.webClient = WebClient.builder().baseUrl(baseUrl).build();
     }
 
     public void userRegistration(long id) {
         webClient
                 .post()
-                .uri("/tg-chat/{id}", id)
+                .uri(URL, id)
                 .retrieve()
                 .onStatus(HttpStatusCode::is4xxClientError, response -> response.bodyToMono(ApiErrorResponse.class)
                         .flatMap(error -> Mono.error(new ApiException(error))))
@@ -35,7 +43,7 @@ public class BotClient {
     public void deleteUser(long id) {
         webClient
                 .delete()
-                .uri("/tg-chat/{id}", id)
+                .uri(URL, id)
                 .retrieve()
                 .onStatus(HttpStatusCode::is4xxClientError, response -> response.bodyToMono(ApiErrorResponse.class)
                         .flatMap(error -> Mono.error(new ApiException(error))))
@@ -46,8 +54,8 @@ public class BotClient {
     public ListLinksResponse getAllLinks(Long tgChatId) {
         return webClient
                 .get()
-                .uri("/links")
-                .header("Tg-Chat-Id", String.valueOf(tgChatId))
+                .uri(LINKS)
+                .header(HEADER, String.valueOf(tgChatId))
                 .retrieve()
                 .onStatus(HttpStatusCode::is4xxClientError, response -> response.bodyToMono(ApiErrorResponse.class)
                         .flatMap(error -> Mono.error(new ApiException(error))))
@@ -58,8 +66,8 @@ public class BotClient {
     public LinkResponse addLinkTracking(Long tgChatId, AddLinkRequest addLinkRequest) {
         return webClient
                 .method(HttpMethod.POST)
-                .uri("/links")
-                .header("Tg-Chat-Id", String.valueOf(tgChatId))
+                .uri(LINKS)
+                .header(HEADER, String.valueOf(tgChatId))
                 .contentType(MediaType.APPLICATION_JSON)
                 .bodyValue(addLinkRequest)
                 .retrieve()
@@ -72,8 +80,8 @@ public class BotClient {
     public LinkResponse removeLink(Long tgChatId, RemoveLinkRequest link) {
         return webClient
                 .method(HttpMethod.DELETE)
-                .uri("/links")
-                .header("Tg-Chat-Id", String.valueOf(tgChatId))
+                .uri(LINKS)
+                .header(HEADER, String.valueOf(tgChatId))
                 .bodyValue(link)
                 .retrieve()
                 .onStatus(HttpStatusCode::is4xxClientError, response -> response.bodyToMono(ApiErrorResponse.class)
