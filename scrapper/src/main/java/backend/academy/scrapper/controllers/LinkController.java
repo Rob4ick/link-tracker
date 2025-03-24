@@ -25,19 +25,19 @@ import org.springframework.web.bind.annotation.RestController;
 public class LinkController {
     private LinkService linkService;
 
-    @DeleteMapping()
+    @DeleteMapping
     public ResponseEntity<Void> deleteLink(
             @RequestHeader("Tg-Chat-Id") Long tgChatId, @RequestBody RemoveLinkRequest link) {
         log.info("Deleting links");
         log.info("tg_chat_id: " + tgChatId);
         log.info("link: " + link);
 
-        linkService.deleteLink(tgChatId, link);
+        linkService.delete(tgChatId, link);
 
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
-    @GetMapping()
+    @GetMapping
     public ResponseEntity<ListLinksResponse> getLinks(@RequestHeader("Tg-Chat-Id") Long tgChatId) {
         log.info("Getting links");
 
@@ -47,14 +47,14 @@ public class LinkController {
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
-    @PostMapping()
+    @PostMapping
     public ResponseEntity<LinkResponse> postLink(
             @RequestHeader("Tg-Chat-Id") Long tgChatId, @RequestBody AddLinkRequest addLinkRequest) {
         log.info("Posting links");
         log.info("tg_chat_id: " + tgChatId);
         log.info("link: " + addLinkRequest);
 
-        LinkResponse response = linkService.postLink(tgChatId, addLinkRequest);
+        LinkResponse response = linkService.save(tgChatId, addLinkRequest);
 
         return new ResponseEntity<>(response, HttpStatus.OK);
     }

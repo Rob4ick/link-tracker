@@ -21,8 +21,7 @@ public class InMemorySubscription implements SubscriptionRepository {
         if (subscriptions.containsKey(id)) {
             return subscriptions.get(id);
         }
-        List<LinkResponse> links = new ArrayList<>();
-        return links;
+        return new ArrayList<>();
     }
 
     @Override
