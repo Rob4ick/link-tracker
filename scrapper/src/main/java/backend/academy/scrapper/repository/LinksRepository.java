@@ -10,9 +10,9 @@ import org.springframework.stereotype.Repository;
 public interface LinksRepository {
     public Map<String, Set<Long>> links();
 
-    public void addLink(LinkResponse link);
+    public void save(LinkResponse link);
 
-    public boolean deleteLink(Long id, String link);
+    public boolean delete(Long id, String link);
 
     public Map<String, ZonedDateTime> lastUpdate();
 }

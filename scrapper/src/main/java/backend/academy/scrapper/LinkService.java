@@ -19,10 +19,10 @@ public class LinkService {
     private final GitHubClient gitHubClient;
     private final StackOverflowClient stackOverflowClient;
 
-    public void deleteLink(Long id, RemoveLinkRequest link) {
+    public void delete(Long id, RemoveLinkRequest link) {
         try {
-            linksRepository.deleteLink(id, link.link());
-            subscriptionRepository.deleteLink(id, link.link());
+            linksRepository.delete(id, link.link());
+            subscriptionRepository.delete(id, link.link());
         } catch (NullPointerException e) {
             throw new NullPointerException("Ссылка не найдена");
         }
@@ -32,14 +32,14 @@ public class LinkService {
         return subscriptionRepository.getLinks(id);
     }
 
-    public LinkResponse postLink(Long id, AddLinkRequest addLinkRequest) {
+    public LinkResponse save(Long id, AddLinkRequest addLinkRequest) {
         if (gitHubClient.isRepoAvailable(addLinkRequest.link())
                 || stackOverflowClient.isRepoAvailable(addLinkRequest.link())) {
             LinkResponse newLink =
                     new LinkResponse(id, addLinkRequest.link(), addLinkRequest.tags(), addLinkRequest.filters());
 
-            linksRepository.addLink(newLink);
-            subscriptionRepository.postLink(newLink);
+            linksRepository.save(newLink);
+            subscriptionRepository.save(newLink);
 
             return newLink;
         } else {

@@ -22,7 +22,7 @@ public class UserController {
     public ResponseEntity<Void> postTgChat(@PathVariable("id") Long id) {
         log.info("Posting tg_chat");
 
-        userService.postUser(id);
+        userService.save(id);
 
         return new ResponseEntity<>(HttpStatus.OK);
     }
@@ -31,7 +31,7 @@ public class UserController {
     public ResponseEntity<Void> deleteTgChat(@PathVariable("id") Long id) {
         log.info("Deleting tg_chat");
 
-        userService.deleteUser(id);
+        userService.delete(id);
 
         return new ResponseEntity<>(HttpStatus.OK);
     }

@@ -10,7 +10,7 @@ import org.springframework.web.reactive.function.client.WebClient;
 @Component
 @AllArgsConstructor
 @Slf4j
-public class MyHttpClient {
+public class ScrapperClient {
     private static final String BASE_URL = "http://localhost:8080/updates";
     private final WebClient webClient;
 

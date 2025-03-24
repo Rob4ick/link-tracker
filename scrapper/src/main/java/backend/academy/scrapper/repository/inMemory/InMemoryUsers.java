@@ -14,12 +14,12 @@ public class InMemoryUsers implements UserRepository {
     }
 
     @Override
-    public void deleteUser(Long id) {
+    public void delete(Long id) {
         users.remove(id);
     }
 
     @Override
-    public void postUser(Long id) {
+    public void save(Long id) {
         if (users.contains(id)) {
             throw new IllegalArgumentException("Вы уже зарегестрированны)");
         }

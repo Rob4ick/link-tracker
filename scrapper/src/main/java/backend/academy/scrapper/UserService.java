@@ -9,11 +9,11 @@ import org.springframework.stereotype.Service;
 public class UserService {
     private final UserRepository userRepository;
 
-    public void postUser(Long id) {
-        userRepository.postUser(id);
+    public void save(Long id) {
+        userRepository.save(id);
     }
 
-    public void deleteUser(Long id) {
-        userRepository.deleteUser(id);
+    public void delete(Long id) {
+        userRepository.delete(id);
     }
 }

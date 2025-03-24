@@ -8,7 +8,7 @@ import org.springframework.stereotype.Repository;
 public interface SubscriptionRepository {
     public List<LinkResponse> getLinks(Long id);
 
-    public void deleteLink(Long id, String link);
+    public void delete(Long id, String link);
 
-    public void postLink(LinkResponse link);
+    public void save(LinkResponse link);
 }

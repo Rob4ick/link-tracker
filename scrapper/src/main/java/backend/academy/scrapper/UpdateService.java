@@ -1,7 +1,7 @@
 package backend.academy.scrapper;
 
 import backend.academy.dto.LinkUpdate;
-import backend.academy.scrapper.client.MyHttpClient;
+import backend.academy.scrapper.client.ScrapperClient;
 import backend.academy.scrapper.client.ResourceData;
 import backend.academy.scrapper.client.gitHub.GitHubClient;
 import backend.academy.scrapper.client.stackOverflow.StackOverflowClient;
@@ -15,7 +15,7 @@ public class UpdateService {
     private final GitHubClient gitHubClient;
     private final StackOverflowClient stackOverflowClient;
     private final LinksRepository linksRepository;
-    private final MyHttpClient client;
+    private final ScrapperClient client;
 
     public void updateAllSubscribes() {
         linksRepository.links().keySet().forEach(this::updateSubscription);

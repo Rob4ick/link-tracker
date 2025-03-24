@@ -21,7 +21,7 @@ public class InMemoryLinks implements LinksRepository {
     }
 
     @Override
-    public void addLink(LinkResponse link) {
+    public void save(LinkResponse link) {
         Set<Long> numbersSet = links.computeIfAbsent(link.url(), k -> new HashSet<>());
 
         numbersSet.add(link.id());
@@ -29,7 +29,7 @@ public class InMemoryLinks implements LinksRepository {
     }
 
     @Override
-    public boolean deleteLink(Long id, String link) {
+    public boolean delete(Long id, String link) {
         return links.get(link).remove(id);
     }
 }
