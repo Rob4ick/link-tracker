@@ -3,16 +3,17 @@ package backend.academy.scrapper.repository.inMemory;
 import backend.academy.dto.LinkResponse;
 import backend.academy.scrapper.repository.SubscriptionRepository;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import org.springframework.stereotype.Repository;
 
 @Repository
 public class InMemorySubscription implements SubscriptionRepository {
-    private final HashMap<Long, List<LinkResponse>> subscriptions;
+    private final Map<Long, List<LinkResponse>> subscriptions;
 
     public InMemorySubscription() {
-        subscriptions = new HashMap<>();
+        subscriptions = new ConcurrentHashMap<>();
     }
 
     @Override
@@ -25,14 +26,14 @@ public class InMemorySubscription implements SubscriptionRepository {
     }
 
     @Override
-    public void deleteLink(Long id, String link) {
+    public void delete(Long id, String link) {
         List<LinkResponse> linkResponses = subscriptions.get(id);
 
         linkResponses.removeIf(linkResponse -> linkResponse.url().equals(link));
     }
 
     @Override
-    public void postLink(LinkResponse link) {
+    public void save(LinkResponse link) {
         List<LinkResponse> linkResponses = subscriptions.computeIfAbsent(link.id(), k -> new ArrayList<>());
 
         linkResponses.add(link);
