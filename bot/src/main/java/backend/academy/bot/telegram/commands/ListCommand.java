@@ -25,7 +25,7 @@ public class ListCommand extends Command {
                 message.append("Вы пока ничего не отслеживаете(");
             } else {
                 for (LinkResponse link : response.links()) {
-                    message.append(link);
+                    message.append(new Link(link.url(), link.tags(), link.filters()));
                 }
             }
             bot.execute(new SendMessage(chatId, message.toString()));

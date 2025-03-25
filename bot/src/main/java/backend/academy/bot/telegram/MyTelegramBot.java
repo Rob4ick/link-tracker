@@ -13,8 +13,8 @@ import com.pengrad.telegrambot.model.Update;
 import com.pengrad.telegrambot.request.SendMessage;
 import com.pengrad.telegrambot.request.SetMyCommands;
 import jakarta.annotation.PostConstruct;
-import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.jetbrains.annotations.NotNull;
@@ -71,13 +71,13 @@ public class MyTelegramBot {
                 if (command instanceof TrackCommand) {
 
                     chatStates.put(chatId, ChatState.TRACK_AWAITING_URL);
-                    urls.put(chatId, new Link(Collections.emptyList(), Collections.emptyList()));
+                    urls.put(chatId, new Link());
                     bot.execute(new SendMessage(chatId, "Введите URL:"));
 
                 } else if (command instanceof UntrackCommand) {
 
                     chatStates.put(chatId, ChatState.UNTRACK_AWAITING_URL);
-                    urls.put(chatId, new Link(Collections.emptyList(), Collections.emptyList()));
+                    urls.put(chatId, new Link());
                     bot.execute(new SendMessage(chatId, "Введите URL"));
 
                 } else {
@@ -93,13 +93,13 @@ public class MyTelegramBot {
         } else if (currentState == ChatState.AWAITING_TAGS) {
 
             chatStates.put(chatId, ChatState.AWAITING_FILTERS);
-//            urls.get(chatId).tags(List.of(text.split(" ")));
+            urls.get(chatId).addTags(List.of(text.split(" ")));
             bot.execute(new SendMessage(chatId, "Теги получены. Теперь введите фильтры:"));
 
         } else if (currentState == ChatState.AWAITING_FILTERS) {
 
             chatStates.put(chatId, ChatState.DEFAULT);
-//            urls.get(chatId).filters(List.of(text.split(" ")));
+            urls.get(chatId).addFilters(List.of(text.split(" ")));
             Command command = new TrackCommand();
             command.execute(chatId, bot, client, urls.get(chatId));
 
