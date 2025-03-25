@@ -6,8 +6,10 @@ import backend.academy.exceptions.ApiException;
 import com.pengrad.telegrambot.TelegramBot;
 import com.pengrad.telegrambot.request.SendMessage;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
 
 @Slf4j
+@Service
 public class StartCommand extends Command {
     public StartCommand() {
         super("/start", "регистрация пользователя");

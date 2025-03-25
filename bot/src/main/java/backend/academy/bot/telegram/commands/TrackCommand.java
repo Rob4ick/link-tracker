@@ -6,7 +6,9 @@ import backend.academy.dto.AddLinkRequest;
 import backend.academy.exceptions.ApiException;
 import com.pengrad.telegrambot.TelegramBot;
 import com.pengrad.telegrambot.request.SendMessage;
+import org.springframework.stereotype.Service;
 
+@Service
 public class TrackCommand extends Command {
     public TrackCommand() {
         super("/track", "начать отслеживание ссылки");

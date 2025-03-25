@@ -6,7 +6,9 @@ import backend.academy.dto.LinkResponse;
 import backend.academy.dto.ListLinksResponse;
 import com.pengrad.telegrambot.TelegramBot;
 import com.pengrad.telegrambot.request.SendMessage;
+import org.springframework.stereotype.Service;
 
+@Service
 public class ListCommand extends Command {
     public ListCommand() {
         super("/list", "показать список отслеживаемых ссылок");

@@ -5,12 +5,20 @@ import backend.academy.bot.models.Link;
 import backend.academy.bot.telegram.CommandManager;
 import com.pengrad.telegrambot.TelegramBot;
 import com.pengrad.telegrambot.request.SendMessage;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
+import org.springframework.stereotype.Service;
 
+@Service
 public class HelpCommand extends Command {
-    CommandManager manager;
+    private CommandManager manager;
 
-    public HelpCommand(CommandManager manager) {
+    public HelpCommand() {
         super("/help", "вывод списка доступных команд");
+    }
+
+    @Autowired
+    public void setManager(@Lazy CommandManager manager) {
         this.manager = manager;
     }
 

@@ -1,12 +1,14 @@
 package backend.academy.bot.client;
 
+import backend.academy.bot.config.ClientConfig;
 import backend.academy.dto.AddLinkRequest;
 import backend.academy.dto.ApiErrorResponse;
 import backend.academy.dto.LinkResponse;
 import backend.academy.dto.ListLinksResponse;
 import backend.academy.dto.RemoveLinkRequest;
 import backend.academy.exceptions.ApiException;
-import org.springframework.beans.factory.annotation.Value;
+import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.MediaType;
@@ -15,18 +17,17 @@ import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 
 @Service
+@RequiredArgsConstructor
 public class BotClient {
-    @Value("${bot-client.base-url}")
-    private String baseUrl;
-
     private final WebClient webClient;
 
     private final String URL = "/tg-chat/{id}";
     private final String LINKS = "/links";
     private final String HEADER = "Tg-Chat-Id";
 
-    public BotClient() {
-        this.webClient = WebClient.builder().baseUrl(baseUrl).build();
+    @Autowired
+    public BotClient(ClientConfig clientConfig) {
+        this.webClient = WebClient.builder().baseUrl(clientConfig.baseUrl()).build();
     }
 
     public void userRegistration(long id) {
