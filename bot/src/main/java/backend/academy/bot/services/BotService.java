@@ -1,10 +1,8 @@
 package backend.academy.bot.services;
 
-import backend.academy.bot.config.BotConfig;
 import backend.academy.dto.LinkUpdate;
 import com.pengrad.telegrambot.TelegramBot;
 import com.pengrad.telegrambot.request.SendMessage;
-import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -13,13 +11,7 @@ import org.springframework.stereotype.Service;
 @Service
 @RequiredArgsConstructor
 public class BotService {
-    private final BotConfig botConfig;
-    private TelegramBot bot;
-
-    @PostConstruct
-    public void init() {
-        this.bot = new TelegramBot(botConfig.telegramToken());
-    }
+    private final TelegramBot bot;
 
     public void processUpdate(LinkUpdate update) {
         update.tgChatIds().forEach(chatId -> {

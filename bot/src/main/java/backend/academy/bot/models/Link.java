@@ -10,6 +10,6 @@ import lombok.Setter;
 @RequiredArgsConstructor
 public class Link {
     String url;
-    private List<String> tags;
-    private List<String> filters;
+    private final List<String> tags;
+    private final List<String> filters;
 }

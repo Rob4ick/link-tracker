@@ -22,15 +22,15 @@ public class GlobExceptionHandler {
     }
 
     private ResponseEntity<ApiErrorResponse> buildErrorResponse(
-        Exception e, String description, HttpStatus httpStatus) {
+            Exception e, String description, HttpStatus httpStatus) {
         ApiErrorResponse errorResponse = new ApiErrorResponse(
-            description,
-            String.valueOf(httpStatus.value()),
-            e.getClass().getSimpleName(),
-            e.getMessage(),
-            Arrays.stream(e.getStackTrace())
-                .map(StackTraceElement::toString)
-                .toList());
+                description,
+                String.valueOf(httpStatus.value()),
+                e.getClass().getSimpleName(),
+                e.getMessage(),
+                Arrays.stream(e.getStackTrace())
+                        .map(StackTraceElement::toString)
+                        .toList());
         return ResponseEntity.status(httpStatus).body(errorResponse);
     }
 }
