@@ -5,37 +5,14 @@ import java.time.Instant;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.List;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
-public class StackOverflowResponse {
-    @JsonProperty("items")
-    private List<Items> items;
-
-    @Getter
-    @Setter
-    @NoArgsConstructor
-    @AllArgsConstructor
-    public static class Items {
-        @JsonProperty("last_activity_date")
-        private long lastActivityDate;
-
+public record StackOverflowResponse(@JsonProperty("items") List<Items> items) {
+    public record Items(
         @JsonProperty("creation_date")
-        private long creationDate;
-
+        long creationDate,
         @JsonProperty("last_edit_date")
-        private long lastEditDate;
-
-        public ZonedDateTime getLastActivityDate() {
-            return creationAsZonedDateTime(lastActivityDate);
-        }
-
+        long lastEditDate
+    ) {
         public ZonedDateTime getCreationDate() {
             return creationAsZonedDateTime(creationDate);
         }
