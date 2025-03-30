@@ -1,5 +1,6 @@
 package backend.academy.dto;
 
+import backend.academy.exceptions.InvalidLinkException;
 import java.util.List;
 import java.util.regex.Pattern;
 
@@ -9,8 +10,7 @@ public record AddLinkRequest(String link, List<String> tags, List<String> filter
 
     public AddLinkRequest {
         if (!isValidLink(link)) {
-            throw new NullPointerException(
-                    "Некорректная ссылка. Пока поддерживаются только ссылки на GitHub или StackOverflow");
+            throw new InvalidLinkException();
         }
     }
 

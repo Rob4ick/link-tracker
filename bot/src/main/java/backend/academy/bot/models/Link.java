@@ -32,7 +32,7 @@ public class Link {
         String tagsString = (tags == null || tags.isEmpty()) ? "  Тегов нет" : "  Теги: " + String.join(", ", tags);
 
         String filtersString =
-            (filters == null || filters.isEmpty()) ? "  Фильтров нет" : "  Фильтры: " + String.join(", ", filters);
+                (filters == null || filters.isEmpty()) ? "  Фильтров нет" : "  Фильтры: " + String.join(", ", filters);
 
         return url + "\n" + tagsString + "\n" + filtersString + "\n";
     }
