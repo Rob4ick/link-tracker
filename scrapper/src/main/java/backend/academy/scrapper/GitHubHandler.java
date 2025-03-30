@@ -1,27 +1,29 @@
-package backend.academy.scrapper.client.gitHub;
+package backend.academy.scrapper;
 
-import backend.academy.scrapper.ScrapperConfig;
 import backend.academy.scrapper.client.ResourceData;
+import backend.academy.scrapper.client.gitHub.GitHubResponse;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
+import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.reactive.function.client.WebClient;
 
 @Service
-@AllArgsConstructor
-public class GitHubClient {
+@Order(2)
+@RequiredArgsConstructor
+public class GitHubHandler extends AbstractUrlHandler {
     private final ScrapperConfig config;
     private static final String baseUrl = "https://api.github.com/repos/";
     private final String regex = "^(https?://)?(www\\.)?github\\.com/[a-zA-Z0-9_-]+/[a-zA-Z0-9_-]+/?$";
     private final Pattern pattern = Pattern.compile(regex);
     private WebClient webClient;
 
-    public ResourceData findData(String url) {
+    @Override
+    public ResourceData handle(String url) {
         ResponseEntity<GitHubResponse> response = webClient
                 .get()
                 .uri(convertToApiUrl(url))
@@ -35,14 +37,16 @@ public class GitHubClient {
                     .lastUpdateTime(response.getBody().updated_at())
                     .build();
         }
-        throw new HttpClientErrorException(response.getStatusCode());
+        return passToNextHandler(url);
     }
 
+    @Override
     public boolean parse(String url) {
         Matcher matcher = pattern.matcher(url);
         return matcher.matches();
     }
 
+    @Override
     public boolean isRepoAvailable(String url) {
         if (parse(url)) {
             webClient
@@ -57,7 +61,7 @@ public class GitHubClient {
                     .block();
             return true;
         }
-        return false;
+        return passToNextParser(url);
     }
 
     private String convertToApiUrl(String url) {
