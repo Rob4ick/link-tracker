@@ -5,6 +5,7 @@ import backend.academy.scrapper.repository.LinksRepository;
 import java.time.ZonedDateTime;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 import lombok.Getter;
 import org.springframework.stereotype.Repository;
@@ -12,8 +13,8 @@ import org.springframework.stereotype.Repository;
 @Getter
 @Repository
 public class InMemoryLinks implements LinksRepository {
-    private final HashMap<String, Set<Long>> links;
-    private final HashMap<String, ZonedDateTime> lastUpdate;
+    private final Map<String, Set<Long>> links;
+    private final Map<String, ZonedDateTime> lastUpdate;
 
     public InMemoryLinks() {
         links = new HashMap<>();

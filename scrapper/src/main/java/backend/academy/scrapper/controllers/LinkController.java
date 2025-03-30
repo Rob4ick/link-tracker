@@ -28,9 +28,7 @@ public class LinkController {
     @DeleteMapping
     public ResponseEntity<Void> deleteLink(
             @RequestHeader("Tg-Chat-Id") Long tgChatId, @RequestBody RemoveLinkRequest link) {
-        log.info("Deleting links");
-        log.info("tg_chat_id: " + tgChatId);
-        log.info("link: " + link);
+        log.info("Deleting links\n tg_chat_id: " + tgChatId + "\nlink: " + link);
 
         linkService.delete(tgChatId, link);
 
@@ -50,9 +48,7 @@ public class LinkController {
     @PostMapping
     public ResponseEntity<LinkResponse> postLink(
             @RequestHeader("Tg-Chat-Id") Long tgChatId, @RequestBody AddLinkRequest addLinkRequest) {
-        log.info("Posting links");
-        log.info("tg_chat_id: " + tgChatId);
-        log.info("link: " + addLinkRequest);
+        log.info("Posting links\n tg_chat_id: " + tgChatId + "\nlink: " + addLinkRequest);
 
         LinkResponse response = linkService.save(tgChatId, addLinkRequest);
 

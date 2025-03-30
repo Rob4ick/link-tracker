@@ -15,6 +15,6 @@ public class LinksUpdateScheduler {
     @Scheduled(fixedRate = 10000)
     public void checkUpdates() {
         log.info("Checking updates");
-        updateService.updateAllSubscribes();
+        updateService.checkAllSubscriptions();
     }
 }
