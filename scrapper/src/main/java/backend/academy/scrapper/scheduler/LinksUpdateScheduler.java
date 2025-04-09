@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 public class LinksUpdateScheduler {
     private final UpdateService updateService;
 
-    @Scheduled(fixedRate = 10000)
+    @Scheduled(fixedRateString = "${scheduler.update-rate}")
     public void checkUpdates() {
         log.info("Checking updates");
         updateService.checkAllSubscriptions();

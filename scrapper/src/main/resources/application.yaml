@@ -24,6 +24,9 @@ server:
 scrapper-client:
   base-url: http://localhost:8080/updates
 
+scheduler:
+  update-rate: 10000
+
 springdoc:
   swagger-ui:
     enabled: true
