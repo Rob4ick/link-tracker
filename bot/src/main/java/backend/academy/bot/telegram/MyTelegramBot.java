@@ -34,7 +34,7 @@ public class MyTelegramBot {
 
     @PostConstruct
     public void init() {
-        BotCommand[] botCommands = ListBotCommand.getCommandList(manager);
+        BotCommand[] botCommands = manager.list();
         SetMyCommands setMyCommands = new SetMyCommands(botCommands);
         bot.execute(setMyCommands);
 

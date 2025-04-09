@@ -7,8 +7,6 @@ import backend.academy.dto.LinkResponse;
 import backend.academy.dto.ListLinksResponse;
 import backend.academy.dto.RemoveLinkRequest;
 import backend.academy.exceptions.ApiException;
-import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.MediaType;
@@ -17,7 +15,6 @@ import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 
 @Service
-@RequiredArgsConstructor
 public class BotClient {
     private final WebClient webClient;
 
@@ -25,7 +22,6 @@ public class BotClient {
     private final String LINKS = "/links";
     private final String HEADER = "Tg-Chat-Id";
 
-    @Autowired
     public BotClient(ClientConfig clientConfig) {
         this.webClient = WebClient.builder().baseUrl(clientConfig.baseUrl()).build();
     }
