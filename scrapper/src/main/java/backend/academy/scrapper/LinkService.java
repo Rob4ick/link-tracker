@@ -3,6 +3,7 @@ package backend.academy.scrapper;
 import backend.academy.dto.AddLinkRequest;
 import backend.academy.dto.LinkResponse;
 import backend.academy.dto.RemoveLinkRequest;
+import backend.academy.exceptions.InvalidLinkException;
 import backend.academy.exceptions.LinkNotFoundException;
 import backend.academy.scrapper.model.Link;
 import backend.academy.scrapper.model.Subscription;
@@ -42,6 +43,6 @@ public class LinkService {
 
             return new LinkResponse(newLink.id(), newLink.url(), newLink.tags(), newLink.filters());
         }
-        return null;
+        throw new InvalidLinkException();
     }
 }

@@ -1,6 +1,7 @@
 package backend.academy.scrapper.controllers;
 
 import backend.academy.dto.ApiErrorResponse;
+import backend.academy.exceptions.InvalidLinkException;
 import backend.academy.exceptions.LinkNotFoundException;
 import backend.academy.exceptions.UserAlreadyExistException;
 import java.util.Arrays;
@@ -18,6 +19,12 @@ public class ScrapperExceptionHandler {
     public ResponseEntity<ApiErrorResponse> handleLinkNotFoundException(LinkNotFoundException e) {
         log.info("{} {} {}", e.userId(), e.url(), e.getMessage());
         return buildErrorResponse(e, e.getMessage(), HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(InvalidLinkException.class)
+    public ResponseEntity<ApiErrorResponse> handleInvalidLinkException(InvalidLinkException e) {
+        log.info(e.getMessage());
+        return buildErrorResponse(e, e.getMessage(), HttpStatus.BAD_REQUEST);
     }
 
     @ExceptionHandler(UserAlreadyExistException.class)
