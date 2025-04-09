@@ -8,7 +8,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface SubscriptionRepository {
     List<Link> getLinks(long id);
-    void delete(long id, String url);
+    boolean delete(long id, String url);
     void save(Subscription subscription);
     List<Long> getUserIdsByUrl(String url);
 }

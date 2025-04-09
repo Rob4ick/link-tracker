@@ -28,8 +28,8 @@ public class InMemorySubscription implements SubscriptionRepository {
     }
 
     @Override
-    public void delete(long id, String url) {
-        subscriptions.removeIf(subscription -> subscription.user().id() == id && subscription.link().url().equals(url));
+    public boolean delete(long id, String url) {
+        return subscriptions.removeIf(subscription -> subscription.user().id() == id && subscription.link().url().equals(url));
     }
 
     @Override

@@ -22,9 +22,7 @@ public class LinkService {
     private final UrlService urlService;
 
     public void delete(Long id, RemoveLinkRequest link) {
-        try {
-            subscriptionRepository.delete(id, link.link());
-        } catch (NullPointerException e) {
+        if (!subscriptionRepository.delete(id, link.link())) {
             throw new LinkNotFoundException(link.link(), id);
         }
     }
