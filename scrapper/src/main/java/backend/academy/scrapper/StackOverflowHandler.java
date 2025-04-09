@@ -14,6 +14,7 @@ import org.springframework.web.reactive.function.client.WebClient;
 @Order(1)
 public class StackOverflowHandler extends AbstractUrlHandler {
     private final WebClient webClient;
+    private final String URI = "/{id}?y=&site=stackoverflow";
 
     public StackOverflowHandler(WebClient.Builder webClientBuilder, ScrapperConfig scrapperConfig) {
         super("^https://stackoverflow\\.com/questions/(\\d+)(/.*)?$");
@@ -29,7 +30,7 @@ public class StackOverflowHandler extends AbstractUrlHandler {
 
             ResponseEntity<StackOverflowResponse> response = webClient
                     .get()
-                    .uri("/{id}?y=&site=stackoverflow", questionId)
+                    .uri(URI, questionId)
                     .retrieve()
                     .toEntity(StackOverflowResponse.class)
                     .block();
@@ -51,7 +52,7 @@ public class StackOverflowHandler extends AbstractUrlHandler {
             long questionId = Long.parseLong(url.split("/")[4]);
             webClient
                     .get()
-                    .uri("/{id}?y=&site=stackoverflow", questionId)
+                    .uri(URI, questionId)
                     .retrieve()
                     .onStatus(HttpStatusCode::is4xxClientError, response -> {
                         throw new NoAccessException();

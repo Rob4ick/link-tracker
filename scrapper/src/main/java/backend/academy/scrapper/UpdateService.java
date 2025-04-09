@@ -7,8 +7,10 @@ import backend.academy.scrapper.model.Link;
 import backend.academy.scrapper.repository.LinksRepository;
 import backend.academy.scrapper.repository.SubscriptionRepository;
 import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+@Slf4j
 @Service
 @AllArgsConstructor
 public class UpdateService {
@@ -29,6 +31,7 @@ public class UpdateService {
             if (resourceData
                     .lastUpdateTime()
                     .isAfter(linksRepository.lastUpdate().get(url))) {
+                log.info("Link - {} updated", link);
                 linksRepository.lastUpdate().put(url, resourceData.lastUpdateTime());
 
                 client.sendUpdate(new LinkUpdate(
