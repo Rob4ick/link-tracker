@@ -1,40 +1,49 @@
 package backend.academy.scrapper.repository.inMemory;
 
-import backend.academy.dto.LinkResponse;
+import backend.academy.scrapper.model.Link;
+import backend.academy.scrapper.model.Subscription;
 import backend.academy.scrapper.repository.SubscriptionRepository;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.stream.Collectors;
 import org.springframework.stereotype.Repository;
 
 @Repository
 public class InMemorySubscription implements SubscriptionRepository {
-    private final Map<Long, List<LinkResponse>> subscriptions;
+    private final List<Subscription> subscriptions;
 
     public InMemorySubscription() {
-        subscriptions = new ConcurrentHashMap<>();
+        subscriptions = Collections.synchronizedList(new ArrayList<>());
     }
 
     @Override
-    public List<LinkResponse> getLinks(Long id) {
-        if (subscriptions.containsKey(id)) {
-            return subscriptions.get(id);
+    public List<Link> getLinks(long id) {
+        synchronized (subscriptions) {
+            return subscriptions.stream()
+                .filter(subscription -> subscription.user().id() == id)
+                .map(Subscription::link)
+                .collect(Collectors.toList());
         }
-        return new ArrayList<>();
     }
 
     @Override
-    public void delete(Long id, String link) {
-        List<LinkResponse> linkResponses = subscriptions.get(id);
-
-        linkResponses.removeIf(linkResponse -> linkResponse.url().equals(link));
+    public void delete(long id, String url) {
+        subscriptions.removeIf(subscription -> subscription.user().id() == id && subscription.link().url().equals(url));
     }
 
     @Override
-    public void save(LinkResponse link) {
-        List<LinkResponse> linkResponses = subscriptions.computeIfAbsent(link.id(), k -> new ArrayList<>());
+    public void save(Subscription subscription) {
+        subscriptions.add(subscription);
+    }
 
-        linkResponses.add(link);
+    @Override
+    public List<Long> getUserIdsByUrl(String url) {
+        synchronized (subscriptions) {
+            return subscriptions.stream()
+                .filter(subscription -> subscription.link().url().equals(url))
+                .map(subscription -> subscription.user().id())
+                .collect(Collectors.toList());
+        }
     }
 }

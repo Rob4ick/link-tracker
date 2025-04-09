@@ -4,7 +4,6 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface UserRepository {
-    void delete(Long id);
-
-    void save(Long id);
+    void delete(long id);
+    void save(long id);
 }

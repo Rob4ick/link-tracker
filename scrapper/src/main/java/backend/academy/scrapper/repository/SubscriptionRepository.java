@@ -1,14 +1,14 @@
 package backend.academy.scrapper.repository;
 
-import backend.academy.dto.LinkResponse;
+import backend.academy.scrapper.model.Link;
 import java.util.List;
+import backend.academy.scrapper.model.Subscription;
 import org.springframework.stereotype.Repository;
 
 @Repository
 public interface SubscriptionRepository {
-    public List<LinkResponse> getLinks(Long id);
-
-    public void delete(Long id, String link);
-
-    public void save(LinkResponse link);
+    List<Link> getLinks(long id);
+    void delete(long id, String url);
+    void save(Subscription subscription);
+    List<Long> getUserIdsByUrl(String url);
 }
