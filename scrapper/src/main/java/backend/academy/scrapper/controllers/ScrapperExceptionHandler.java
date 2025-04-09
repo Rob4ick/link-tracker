@@ -1,9 +1,9 @@
 package backend.academy.scrapper.controllers;
 
 import backend.academy.dto.ApiErrorResponse;
-import java.util.Arrays;
 import backend.academy.exceptions.LinkNotFoundException;
 import backend.academy.exceptions.UserAlreadyExistException;
+import java.util.Arrays;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

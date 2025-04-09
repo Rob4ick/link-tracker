@@ -8,11 +8,7 @@ import java.util.List;
 
 public record StackOverflowResponse(@JsonProperty("items") List<Items> items) {
     public record Items(
-        @JsonProperty("creation_date")
-        long creationDate,
-        @JsonProperty("last_edit_date")
-        long lastEditDate
-    ) {
+            @JsonProperty("creation_date") long creationDate, @JsonProperty("last_edit_date") long lastEditDate) {
         public ZonedDateTime getCreationDate() {
             return creationAsZonedDateTime(creationDate);
         }

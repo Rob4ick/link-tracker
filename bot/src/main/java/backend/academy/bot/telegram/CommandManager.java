@@ -1,11 +1,10 @@
 package backend.academy.bot.telegram;
 
 import backend.academy.bot.telegram.commands.Command;
-import java.util.ArrayList;
+import com.pengrad.telegrambot.model.BotCommand;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
-import com.pengrad.telegrambot.model.BotCommand;
 import lombok.Getter;
 import org.springframework.stereotype.Component;
 
@@ -21,7 +20,7 @@ public class CommandManager {
         }
 
         this.list = commandList.stream()
-            .map(command -> new BotCommand(command.name(), command.description()))
-            .toArray(BotCommand[]::new);
+                .map(command -> new BotCommand(command.name(), command.description()))
+                .toArray(BotCommand[]::new);
     }
 }

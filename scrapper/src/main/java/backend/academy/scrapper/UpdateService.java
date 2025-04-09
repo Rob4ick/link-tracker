@@ -31,7 +31,8 @@ public class UpdateService {
                     .isAfter(linksRepository.lastUpdate().get(url))) {
                 linksRepository.lastUpdate().put(url, resourceData.lastUpdateTime());
 
-                client.sendUpdate(new LinkUpdate(link.id(), url,"Обновление по вашей ссылке", subscriptionRepository.getUserIdsByUrl(url)));
+                client.sendUpdate(new LinkUpdate(
+                        link.id(), url, "Обновление по вашей ссылке", subscriptionRepository.getUserIdsByUrl(url)));
             }
         }
     }

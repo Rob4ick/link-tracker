@@ -17,7 +17,9 @@ public class StackOverflowHandler extends AbstractUrlHandler {
 
     public StackOverflowHandler(WebClient.Builder webClientBuilder, ScrapperConfig scrapperConfig) {
         super("^https://stackoverflow\\.com/questions/(\\d+)(/.*)?$");
-        this.webClient = webClientBuilder.baseUrl(scrapperConfig.stackOverflow().apiUrl()).build();
+        this.webClient = webClientBuilder
+                .baseUrl(scrapperConfig.stackOverflow().apiUrl())
+                .build();
     }
 
     @Override

@@ -29,14 +29,13 @@ public class LinkService {
 
     public List<LinkResponse> getLinks(Long id) {
         return subscriptionRepository.getLinks(id).stream()
-            .map(link -> new LinkResponse(link.id(), link.url(), link.tags(), link.filters()))
-            .collect(Collectors.toList());
+                .map(link -> new LinkResponse(link.id(), link.url(), link.tags(), link.filters()))
+                .collect(Collectors.toList());
     }
 
     public LinkResponse save(Long id, AddLinkRequest addLinkRequest) {
         if (urlService.startParsing(addLinkRequest.link())) {
-            Link newLink =
-                    new Link(id, addLinkRequest.link(), addLinkRequest.tags(), addLinkRequest.filters());
+            Link newLink = new Link(id, addLinkRequest.link(), addLinkRequest.tags(), addLinkRequest.filters());
 
             linksRepository.save(newLink);
             subscriptionRepository.save(new Subscription(new User(id), newLink));

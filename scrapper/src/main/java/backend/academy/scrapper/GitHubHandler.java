@@ -46,7 +46,9 @@ public class GitHubHandler extends AbstractUrlHandler {
             webClient
                     .get()
                     .uri(convertToApiUrl(url))
-                    .header(HttpHeaders.AUTHORIZATION, "Bearer " + config.gitHub().accessToken())
+                    .header(
+                            HttpHeaders.AUTHORIZATION,
+                            "Bearer " + config.gitHub().accessToken())
                     .retrieve()
                     .onStatus(HttpStatusCode::is4xxClientError, response -> {
                         throw new NoAccessException();
