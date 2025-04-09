@@ -3,7 +3,9 @@ package backend.academy.scrapper;
 import backend.academy.dto.LinkUpdate;
 import backend.academy.scrapper.client.ResourceData;
 import backend.academy.scrapper.client.ScrapperClient;
+import backend.academy.scrapper.model.Link;
 import backend.academy.scrapper.repository.LinksRepository;
+import backend.academy.scrapper.repository.SubscriptionRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -13,12 +15,14 @@ public class UpdateService {
     private final LinksRepository linksRepository;
     private final ScrapperClient client;
     private final UrlService urlService;
+    private final SubscriptionRepository subscriptionRepository;
 
     public void checkAllSubscriptions() {
-        linksRepository.links().keySet().forEach(this::updateSubscription);
+        linksRepository.links().forEach(this::updateSubscription);
     }
 
-    public void updateSubscription(String url) {
+    public void updateSubscription(Link link) {
+        String url = link.url();
         ResourceData resourceData = urlService.startProcessing(url);
 
         if (resourceData != null) {
@@ -27,13 +31,7 @@ public class UpdateService {
                     .isAfter(linksRepository.lastUpdate().get(url))) {
                 linksRepository.lastUpdate().put(url, resourceData.lastUpdateTime());
 
-                linksRepository.links().get(url).forEach(link -> {
-                    client.sendUpdate(new LinkUpdate(
-                            1L,
-                            url,
-                            "Обновление по вашей ссылке",
-                            linksRepository.links().get(url).stream().toList()));
-                });
+                client.sendUpdate(new LinkUpdate(link.id(), url,"Обновление по вашей ссылке", subscriptionRepository.getUserIdsByUrl(url)));
             }
         }
     }

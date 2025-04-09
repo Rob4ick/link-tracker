@@ -1,9 +1,8 @@
 package backend.academy.scrapper;
 
+import backend.academy.exceptions.NoAccessException;
 import backend.academy.scrapper.client.ResourceData;
 import backend.academy.scrapper.client.stackOverflow.StackOverflowResponse;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
@@ -14,13 +13,11 @@ import org.springframework.web.reactive.function.client.WebClient;
 @Service
 @Order(1)
 public class StackOverflowHandler extends AbstractUrlHandler {
-    private static final String STACK_OVERFLOW_API_URL = "https://api.stackexchange.com/2.3/questions";
-    private final String regex = "^https://stackoverflow\\.com/questions/(\\d+)(/.*)?$";
-    private final Pattern pattern = Pattern.compile(regex);
     private final WebClient webClient;
 
-    public StackOverflowHandler(WebClient.Builder webClientBuilder) {
-        this.webClient = webClientBuilder.baseUrl(STACK_OVERFLOW_API_URL).build();
+    public StackOverflowHandler(WebClient.Builder webClientBuilder, ScrapperConfig scrapperConfig) {
+        super("^https://stackoverflow\\.com/questions/(\\d+)(/.*)?$");
+        this.webClient = webClientBuilder.baseUrl(scrapperConfig.stackOverflow().apiUrl()).build();
     }
 
     @Override
@@ -47,12 +44,6 @@ public class StackOverflowHandler extends AbstractUrlHandler {
     }
 
     @Override
-    public boolean parse(String url) {
-        Matcher matcher = pattern.matcher(url);
-        return matcher.matches();
-    }
-
-    @Override
     public boolean isRepoAvailable(String url) {
         if (parse(url)) {
             long questionId = Long.parseLong(url.split("/")[4]);
@@ -61,7 +52,7 @@ public class StackOverflowHandler extends AbstractUrlHandler {
                     .uri("/{id}?y=&site=stackoverflow", questionId)
                     .retrieve()
                     .onStatus(HttpStatusCode::is4xxClientError, response -> {
-                        throw new NullPointerException("Нет доступа или несуществующая ссылка(");
+                        throw new NoAccessException();
                     })
                     .bodyToMono(Void.class)
                     .block();

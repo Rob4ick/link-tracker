@@ -8,6 +8,7 @@ import org.springframework.validation.annotation.Validated;
 @Validated
 @EnableScheduling
 @ConfigurationProperties(prefix = "app", ignoreUnknownFields = false)
-public record ScrapperConfig(@NotEmpty String githubToken, StackOverflowCredentials stackOverflow) {
-    public record StackOverflowCredentials(@NotEmpty String key, @NotEmpty String accessToken) {}
+public record ScrapperConfig(GitHubCredentials gitHub, StackOverflowCredentials stackOverflow) {
+    public record GitHubCredentials(@NotEmpty String accessToken, @NotEmpty String apiUrl) {}
+    public record StackOverflowCredentials(@NotEmpty String key, @NotEmpty String accessToken, @NotEmpty String apiUrl) {}
 }

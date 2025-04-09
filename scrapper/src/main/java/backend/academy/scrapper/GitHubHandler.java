@@ -1,10 +1,8 @@
 package backend.academy.scrapper;
 
+import backend.academy.exceptions.NoAccessException;
 import backend.academy.scrapper.client.ResourceData;
 import backend.academy.scrapper.client.gitHub.GitHubResponse;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import lombok.RequiredArgsConstructor;
 import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatusCode;
@@ -14,20 +12,22 @@ import org.springframework.web.reactive.function.client.WebClient;
 
 @Service
 @Order(2)
-@RequiredArgsConstructor
 public class GitHubHandler extends AbstractUrlHandler {
     private final ScrapperConfig config;
-    private static final String baseUrl = "https://api.github.com/repos/";
-    private final String regex = "^(https?://)?(www\\.)?github\\.com/[a-zA-Z0-9_-]+/[a-zA-Z0-9_-]+/?$";
-    private final Pattern pattern = Pattern.compile(regex);
-    private WebClient webClient;
+    private final WebClient webClient;
+
+    public GitHubHandler(WebClient.Builder builder, ScrapperConfig config) {
+        super("^(https?://)?(www\\.)?github\\.com/[a-zA-Z0-9_-]+/[a-zA-Z0-9_-]+/?$");
+        this.config = config;
+        this.webClient = builder.build();
+    }
 
     @Override
     public ResourceData handle(String url) {
         ResponseEntity<GitHubResponse> response = webClient
                 .get()
                 .uri(convertToApiUrl(url))
-                .header(HttpHeaders.AUTHORIZATION, "Bearer " + config.githubToken())
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + config.gitHub().accessToken())
                 .retrieve()
                 .toEntity(GitHubResponse.class)
                 .block();
@@ -41,21 +41,15 @@ public class GitHubHandler extends AbstractUrlHandler {
     }
 
     @Override
-    public boolean parse(String url) {
-        Matcher matcher = pattern.matcher(url);
-        return matcher.matches();
-    }
-
-    @Override
     public boolean isRepoAvailable(String url) {
         if (parse(url)) {
             webClient
                     .get()
                     .uri(convertToApiUrl(url))
-                    .header(HttpHeaders.AUTHORIZATION, "Bearer " + config.githubToken())
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer " + config.gitHub().accessToken())
                     .retrieve()
                     .onStatus(HttpStatusCode::is4xxClientError, response -> {
-                        throw new NullPointerException("Нет доступа или несуществующая ссылка(");
+                        throw new NoAccessException();
                     })
                     .bodyToMono(Void.class)
                     .block();
@@ -65,6 +59,6 @@ public class GitHubHandler extends AbstractUrlHandler {
     }
 
     private String convertToApiUrl(String url) {
-        return url.replace("https://github.com/", baseUrl);
+        return url.replace("https://github.com/", config.gitHub().apiUrl());
     }
 }
