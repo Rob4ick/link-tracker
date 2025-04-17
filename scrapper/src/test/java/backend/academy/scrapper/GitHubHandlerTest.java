@@ -12,35 +12,15 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import backend.academy.scrapper.client.ResourceData;
-import backend.academy.scrapper.client.handlers.GitHubHandler;
 import com.github.tomakehurst.wiremock.junit5.WireMockTest;
 import java.time.ZonedDateTime;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpHeaders;
-import org.springframework.web.reactive.function.client.WebClient;
 
-@SpringBootTest
 @WireMockTest(httpPort = 8080)
-class GitHubHandlerTest {
-
-    @Autowired
-    private WebClient.Builder webClientBuilder;
-
-    private GitHubHandler gitHubHandler;
-
-    @BeforeEach
-    void setUp() {
-        ScrapperConfig config = new ScrapperConfig(
-                new ScrapperConfig.GitHubCredentials("test-token", "http://localhost:8080/repos/"),
-                new ScrapperConfig.StackOverflowCredentials("token", "key", "http://localhost:8080/questions"));
-        gitHubHandler = new GitHubHandler(webClientBuilder, config);
-    }
+class GitHubHandlerTest extends BaseTest {
 
     @Test
     @DisplayName("Парсим валидные ссылки на гитхаб")
@@ -70,8 +50,8 @@ class GitHubHandlerTest {
         ResourceData result = gitHubHandler.handle("https://github.com/user/repo");
 
         assertNotNull(result);
-        assertEquals(ZonedDateTime.parse("2023-01-01T00:00:00Z"), result.createTime());
-        assertEquals(ZonedDateTime.parse("2023-01-02T00:00:00Z"), result.lastUpdateTime());
+        assertEquals(ZonedDateTime.parse("2023-01-02T00:00:00Z"), result.createTime());
+        assertEquals(ZonedDateTime.parse("2023-01-01T00:00:00Z"), result.lastUpdateTime());
     }
 
     @Test

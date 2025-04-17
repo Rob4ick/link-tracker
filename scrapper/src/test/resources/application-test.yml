@@ -1,0 +1,17 @@
+app:
+  github:
+    access-token: "test-token"
+    api-url: http://localhost:8080/repos/
+
+  stackoverflow:
+    key: "token"
+    access-token: "key"
+    api-url: http://localhost:8080/questions
+
+some:
+  test:
+    property: true
+
+spring:
+  main:
+    lazy-initialization: true

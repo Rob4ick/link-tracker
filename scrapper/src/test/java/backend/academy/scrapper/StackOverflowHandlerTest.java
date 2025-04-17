@@ -5,41 +5,22 @@ import static com.github.tomakehurst.wiremock.client.WireMock.ok;
 import static com.github.tomakehurst.wiremock.client.WireMock.okJson;
 import static com.github.tomakehurst.wiremock.client.WireMock.stubFor;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlEqualTo;
+import static org.junit.Assert.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import backend.academy.exceptions.NoAccessException;
 import backend.academy.scrapper.client.ResourceData;
-import backend.academy.scrapper.client.handlers.StackOverflowHandler;
 import com.github.tomakehurst.wiremock.junit5.WireMockTest;
 import java.time.ZonedDateTime;
-import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.web.reactive.function.client.WebClient;
 
-@SpringBootTest
 @WireMockTest(httpPort = 8080)
-class StackOverflowHandlerTest {
-
-    @Autowired
-    private WebClient.Builder webClientBuilder;
-
-    private StackOverflowHandler stackOverflowHandler;
-
-    @BeforeEach
-    void setUp() {
-        ScrapperConfig config = new ScrapperConfig(
-                new ScrapperConfig.GitHubCredentials("test-token", "http://localhost:8080/repos/"),
-                new ScrapperConfig.StackOverflowCredentials("token", "key", "http://localhost:8080/questions"));
-        stackOverflowHandler = new StackOverflowHandler(webClientBuilder, config);
-    }
+class StackOverflowHandlerTest extends BaseTest {
 
     @Test
     @DisplayName("Парсинг корректной ссылки на вопрос")
@@ -50,7 +31,7 @@ class StackOverflowHandlerTest {
     @Test
     @DisplayName("Парсим некорректную ссылку")
     void test2() {
-        assertFalse(stackOverflowHandler.parse("https://example.com/questions/12345678"));
+        Assertions.assertFalse(stackOverflowHandler.parse("https://example.com/questions/12345678"));
     }
 
     @Test
