@@ -1,4 +1,4 @@
-package backend.academy.scrapper;
+package backend.academy.scrapper.service;
 
 import backend.academy.dto.LinkUpdate;
 import backend.academy.scrapper.client.ResourceData;

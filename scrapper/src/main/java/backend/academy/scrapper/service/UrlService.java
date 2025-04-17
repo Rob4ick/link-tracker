@@ -1,5 +1,6 @@
-package backend.academy.scrapper;
+package backend.academy.scrapper.service;
 
+import backend.academy.scrapper.client.handlers.UrlHandler;
 import backend.academy.scrapper.client.ResourceData;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

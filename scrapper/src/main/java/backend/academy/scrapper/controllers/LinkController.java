@@ -4,7 +4,7 @@ import backend.academy.dto.AddLinkRequest;
 import backend.academy.dto.LinkResponse;
 import backend.academy.dto.ListLinksResponse;
 import backend.academy.dto.RemoveLinkRequest;
-import backend.academy.scrapper.LinkService;
+import backend.academy.scrapper.service.LinkService;
 import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -23,12 +23,12 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("links")
 @AllArgsConstructor
 public class LinkController {
-    private LinkService linkService;
+    private final LinkService linkService;
 
     @DeleteMapping
     public ResponseEntity<Void> deleteLink(
             @RequestHeader("Tg-Chat-Id") Long tgChatId, @RequestBody RemoveLinkRequest link) {
-        log.info("Deleting links\n tg_chat_id: " + tgChatId + "\nlink: " + link);
+        log.info("Deleting links\n tg_chat_id: {}\nlink: {}", tgChatId, link);
 
         linkService.delete(tgChatId, link);
 
@@ -48,7 +48,7 @@ public class LinkController {
     @PostMapping
     public ResponseEntity<LinkResponse> postLink(
             @RequestHeader("Tg-Chat-Id") Long tgChatId, @RequestBody AddLinkRequest addLinkRequest) {
-        log.info("Posting links\n tg_chat_id: " + tgChatId + "\nlink: " + addLinkRequest);
+        log.info("Posting links\n tg_chat_id: {}\nlink: {}", tgChatId, addLinkRequest);
 
         LinkResponse response = linkService.save(tgChatId, addLinkRequest);
 

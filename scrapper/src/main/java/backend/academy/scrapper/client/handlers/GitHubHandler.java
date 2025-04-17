@@ -1,6 +1,7 @@
-package backend.academy.scrapper;
+package backend.academy.scrapper.client.handlers;
 
 import backend.academy.exceptions.NoAccessException;
+import backend.academy.scrapper.ScrapperConfig;
 import backend.academy.scrapper.client.ResourceData;
 import backend.academy.scrapper.client.gitHub.GitHubResponse;
 import org.springframework.core.annotation.Order;
@@ -8,6 +9,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.reactive.function.client.WebClient;
 
 @Service
@@ -24,18 +26,21 @@ public class GitHubHandler extends AbstractUrlHandler {
 
     @Override
     public ResourceData handle(String url) {
-        ResponseEntity<GitHubResponse> response = webClient
-                .get()
-                .uri(convertToApiUrl(url))
-                .header(HttpHeaders.AUTHORIZATION, "Bearer " + config.gitHub().accessToken())
-                .retrieve()
-                .toEntity(GitHubResponse.class)
-                .block();
-        if (response.getStatusCode().is2xxSuccessful() && response.getBody() != null) {
-            return ResourceData.builder()
-                    .createTime(response.getBody().created_at())
-                    .lastUpdateTime(response.getBody().updated_at())
-                    .build();
+        if (parse(url)) {
+            ResponseEntity<GitHubResponse> response = webClient
+                    .get()
+                    .uri(convertToApiUrl(url))
+                    .header(
+                            HttpHeaders.AUTHORIZATION,
+                            "Bearer " + config.gitHub().accessToken())
+                    .retrieve()
+                    .toEntity(GitHubResponse.class)
+                    .block();
+            if (response.getStatusCode().is2xxSuccessful() && response.getBody() != null) {
+                return new ResourceData(
+                        response.getBody().created_at(), response.getBody().updated_at());
+            }
+            throw new HttpClientErrorException(response.getStatusCode());
         }
         return passToNextHandler(url);
     }

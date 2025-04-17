@@ -1,6 +1,7 @@
 package backend.academy.scrapper;
 
 import java.util.List;
+import backend.academy.scrapper.client.handlers.UrlHandler;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;

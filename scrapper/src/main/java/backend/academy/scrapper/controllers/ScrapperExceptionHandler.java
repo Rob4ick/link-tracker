@@ -8,6 +8,7 @@ import java.util.Arrays;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MissingRequestHeaderException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -31,6 +32,12 @@ public class ScrapperExceptionHandler {
     public ResponseEntity<ApiErrorResponse> handleUserAlreadyExistException(UserAlreadyExistException e) {
         log.info("id: {} - {}", e.id(), e.getMessage());
         return buildErrorResponse(e, e.getMessage(), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(MissingRequestHeaderException.class)
+    public ResponseEntity<ApiErrorResponse> handleMissingRequestHeader(MissingRequestHeaderException e) {
+        return buildErrorResponse(
+                e, "Отсутствует обязательный заголовок: " + e.getHeaderName(), HttpStatus.BAD_REQUEST);
     }
 
     @ExceptionHandler(IllegalArgumentException.class)

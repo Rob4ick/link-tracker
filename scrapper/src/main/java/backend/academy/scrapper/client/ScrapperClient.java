@@ -1,6 +1,7 @@
 package backend.academy.scrapper.client;
 
 import backend.academy.dto.LinkUpdate;
+import backend.academy.scrapper.client.config.ClientConfig;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpMethod;
 import org.springframework.stereotype.Component;

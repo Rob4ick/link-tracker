@@ -1,4 +1,4 @@
-package backend.academy.scrapper;
+package backend.academy.scrapper.client.handlers;
 
 import backend.academy.scrapper.client.ResourceData;
 import java.util.regex.Matcher;

@@ -1,6 +1,7 @@
-package backend.academy.scrapper;
+package backend.academy.scrapper.client.handlers;
 
 import backend.academy.exceptions.NoAccessException;
+import backend.academy.scrapper.ScrapperConfig;
 import backend.academy.scrapper.client.ResourceData;
 import backend.academy.scrapper.client.stackOverflow.StackOverflowResponse;
 import org.springframework.core.annotation.Order;
@@ -36,10 +37,9 @@ public class StackOverflowHandler extends AbstractUrlHandler {
                     .block();
 
             if (response.getBody() != null && response.getStatusCode().is2xxSuccessful()) {
-                return ResourceData.builder()
-                        .createTime(response.getBody().items().getFirst().getCreationDate())
-                        .lastUpdateTime(response.getBody().items().getLast().getLastEditDate())
-                        .build();
+                return new ResourceData(
+                        response.getBody().items().getFirst().getCreationDate(),
+                        response.getBody().items().getLast().getLastEditDate());
             }
             throw new HttpClientErrorException(response.getStatusCode());
         }
