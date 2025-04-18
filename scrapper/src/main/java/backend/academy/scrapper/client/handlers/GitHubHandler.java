@@ -36,11 +36,13 @@ public class GitHubHandler extends AbstractUrlHandler {
                     .retrieve()
                     .toEntity(GitHubResponse.class)
                     .block();
-            if (response.getStatusCode().is2xxSuccessful() && response.getBody() != null) {
+            if (response != null && response.getStatusCode().is2xxSuccessful() && response.getBody() != null) {
                 return new ResourceData(
                         response.getBody().created_at(), response.getBody().updated_at());
             }
-            throw new HttpClientErrorException(response.getStatusCode());
+            throw new HttpClientErrorException(response != null
+                ? response.getStatusCode()
+                : org.springframework.http.HttpStatus.INTERNAL_SERVER_ERROR);
         }
         return passToNextHandler(url);
     }

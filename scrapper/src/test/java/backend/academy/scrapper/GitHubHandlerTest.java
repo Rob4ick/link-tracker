@@ -12,6 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import backend.academy.scrapper.client.ResourceData;
 import com.github.tomakehurst.wiremock.junit5.WireMockTest;
 import java.time.ZonedDateTime;
