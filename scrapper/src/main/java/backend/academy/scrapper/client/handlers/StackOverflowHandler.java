@@ -12,7 +12,6 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.reactive.function.client.WebClient;
 
 @Service
-@Order(1)
 public class StackOverflowHandler extends AbstractUrlHandler {
     private final WebClient webClient;
     private final String URI = "/{id}?y=&site=stackoverflow";

@@ -13,7 +13,6 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.reactive.function.client.WebClient;
 
 @Service
-@Order(2)
 public class GitHubHandler extends AbstractUrlHandler {
     private final ScrapperConfig config;
     private final WebClient webClient;
@@ -38,7 +37,7 @@ public class GitHubHandler extends AbstractUrlHandler {
                     .block();
             if (response != null && response.getStatusCode().is2xxSuccessful() && response.getBody() != null) {
                 return new ResourceData(
-                        response.getBody().created_at(), response.getBody().updated_at());
+                        response.getBody().createdAt(), response.getBody().updatedAt());
             }
             throw new HttpClientErrorException(response != null
                 ? response.getStatusCode()

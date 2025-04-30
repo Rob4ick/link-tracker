@@ -10,7 +10,7 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 public class Link {
-    String url;
+    private String url;
     private final List<String> tags;
     private final List<String> filters;
 
@@ -27,12 +27,11 @@ public class Link {
         this.filters.addAll(newFilters);
     }
 
-    @Override
-    public String toString() {
+    public String view() {
         String tagsString = (tags == null || tags.isEmpty()) ? "  Тегов нет" : "  Теги: " + String.join(", ", tags);
 
         String filtersString =
-                (filters == null || filters.isEmpty()) ? "  Фильтров нет" : "  Фильтры: " + String.join(", ", filters);
+            (filters == null || filters.isEmpty()) ? "  Фильтров нет" : "  Фильтры: " + String.join(", ", filters);
 
         return url + "\n" + tagsString + "\n" + filtersString + "\n";
     }

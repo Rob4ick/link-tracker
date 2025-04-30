@@ -26,16 +26,12 @@ public class HelpCommand extends Command {
 
     @Override
     public void execute(Long chatId, TelegramBot bot, BotClient httpClient, Link link) {
-        try {
-            StringBuilder message = new StringBuilder();
+        StringBuilder message = new StringBuilder();
 
-            for (Command command : manager.commands().values()) {
-                message.append(command.toString()).append("\n");
-            }
-
-            bot.execute(new SendMessage(chatId, message.toString()));
-        } catch (IllegalArgumentException e) {
-            bot.execute(new SendMessage(chatId, e.getMessage()));
+        for (Command command : manager.commands().values()) {
+            message.append(command.toString()).append("\n");
         }
+
+        bot.execute(new SendMessage(chatId, message.toString()));
     }
 }

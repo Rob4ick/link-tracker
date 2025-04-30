@@ -20,7 +20,7 @@ public class CommandManager {
         }
 
         this.list = commandList.stream()
-                .map(command -> new BotCommand(command.name(), command.description()))
-                .toArray(BotCommand[]::new);
+            .map(command -> new BotCommand(command.name(), command.description()))
+            .toArray(BotCommand[]::new);
     }
 }
