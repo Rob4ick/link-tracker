@@ -15,12 +15,12 @@ public class BotService {
 
     public void processUpdate(LinkUpdate update) {
         update.tgChatIds().forEach(chatId -> {
-            sendMessage(chatId, update.url(), update.description());
+            sendMessage(chatId, update.description());
         });
     }
 
-    public void sendMessage(Long chatId, String url, String description) {
+    public void sendMessage(Long chatId, String description) {
         log.info("Пользователю с айди %d отправленно сообщение".formatted(chatId));
-        bot.execute(new SendMessage(chatId, url + ": " + description));
+        bot.execute(new SendMessage(chatId, description));
     }
 }

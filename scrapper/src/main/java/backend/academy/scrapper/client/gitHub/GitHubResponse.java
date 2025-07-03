@@ -4,6 +4,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.time.ZonedDateTime;
 
 public record GitHubResponse(
+        @JsonProperty("title") String title,
+        @JsonProperty("user") User user,
         @JsonProperty("created_at") ZonedDateTime createdAt,
-        @JsonProperty("updated_at") ZonedDateTime updatedAt,
-        @JsonProperty("pushed_at") ZonedDateTime pushedAt) {}
+        @JsonProperty("body") String body) {
+    public record User(@JsonProperty("login") String login) {}
+}

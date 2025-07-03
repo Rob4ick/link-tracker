@@ -52,6 +52,10 @@ public class MyTelegramBot {
     }
 
     public void handleMessage(@NotNull Update update) {
+        if (update.message() == null) {
+            return;
+        }
+
         long chatId = update.message().chat().id();
         String text = update.message().text();
 

@@ -9,7 +9,7 @@ import org.springframework.web.reactive.function.client.WebClient;
 
 @Component
 @Slf4j
-public class ScrapperClient {
+public class ScrapperClient implements UpdateSender {
     private final WebClient webClient;
 
     public ScrapperClient(ClientConfig clientConfig, WebClient.Builder webClientBuilder) {

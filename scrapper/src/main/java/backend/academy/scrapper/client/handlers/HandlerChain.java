@@ -1,7 +1,7 @@
 package backend.academy.scrapper.client.handlers;
 
-import lombok.Getter;
 import java.util.List;
+import lombok.Getter;
 
 @Getter
 public class HandlerChain {

@@ -28,8 +28,7 @@ public class StartCommand extends Command {
 
             bot.execute(message);
         } catch (ApiException e) {
-            log.error("Некорректные параметры запроса");
-            System.out.println(e.apiErrorResponse());
+            log.info(String.valueOf(e.apiErrorResponse()));
             bot.execute(new SendMessage(chatId, e.getMessage()));
         }
     }

@@ -1,6 +1,6 @@
 package backend.academy.scrapper.controllers;
 
-import backend.academy.scrapper.service.UserService;
+import backend.academy.scrapper.database.orm.OrmUserService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("tg-chat")
 @AllArgsConstructor
 public class UserController {
-    private final UserService userService;
+    private final OrmUserService userService;
 
     @PostMapping("{id}")
     public ResponseEntity<Void> postTgChat(@PathVariable("id") Long id) {

@@ -4,7 +4,6 @@ import backend.academy.exceptions.NoAccessException;
 import backend.academy.scrapper.ScrapperConfig;
 import backend.academy.scrapper.client.ResourceData;
 import backend.academy.scrapper.client.stackOverflow.StackOverflowResponse;
-import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -36,9 +35,11 @@ public class StackOverflowHandler extends AbstractUrlHandler {
                     .block();
 
             if (response.getBody() != null && response.getStatusCode().is2xxSuccessful()) {
-                return new ResourceData(
-                        response.getBody().items().getFirst().getCreationDate(),
-                        response.getBody().items().getLast().getLastEditDate());
+                return null;
+
+                //                    new ResourceData(
+                //                        response.getBody().items().getFirst().getCreationDate(),
+                //                        response.getBody().items().getLast().getLastEditDate());
             }
             throw new HttpClientErrorException(response.getStatusCode());
         }

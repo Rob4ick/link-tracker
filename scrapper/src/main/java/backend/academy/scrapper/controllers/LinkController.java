@@ -4,7 +4,7 @@ import backend.academy.dto.AddLinkRequest;
 import backend.academy.dto.LinkResponse;
 import backend.academy.dto.ListLinksResponse;
 import backend.academy.dto.RemoveLinkRequest;
-import backend.academy.scrapper.service.LinkService;
+import backend.academy.scrapper.database.orm.OrmLinkService;
 import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("links")
 @AllArgsConstructor
 public class LinkController {
-    private final LinkService linkService;
+    private final OrmLinkService linkService;
 
     @DeleteMapping
     public ResponseEntity<Void> deleteLink(

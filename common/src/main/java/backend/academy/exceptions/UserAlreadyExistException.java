@@ -7,7 +7,7 @@ public class UserAlreadyExistException extends RuntimeException {
     private final long id;
 
     public UserAlreadyExistException(long id) {
-        super("Вы уже зарегестрированны)");
+        super("Вы уже зарегистрированы)");
         this.id = id;
     }
 }
