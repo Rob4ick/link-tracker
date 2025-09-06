@@ -3,6 +3,7 @@ package backend.academy.scrapper.database.orm;
 import backend.academy.dto.LinkUpdate;
 import backend.academy.scrapper.client.ResourceData;
 import backend.academy.scrapper.client.UpdateSender;
+import backend.academy.scrapper.database.UpdateService;
 import backend.academy.scrapper.database.orm.entity.Link;
 import backend.academy.scrapper.service.UrlService;
 import jakarta.transaction.Transactional;
@@ -19,7 +20,7 @@ import org.springframework.stereotype.Service;
 @Slf4j
 @Service
 @RequiredArgsConstructor
-public class OrmUpdateService {
+public class OrmUpdateService implements UpdateService {
     private final SubscriptionRepository subscriptionRepository;
     private final LinkRepository linkRepository;
     private final UrlService urlService;
@@ -28,6 +29,7 @@ public class OrmUpdateService {
     @Value("${update-service.batch-size}")
     private int pageSize;
 
+    @Override
     @Transactional
     public void checkAllSubscriptions() {
         ZonedDateTime threshold = ZonedDateTime.now().minusHours(24);

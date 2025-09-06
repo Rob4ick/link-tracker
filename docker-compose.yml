@@ -24,9 +24,9 @@ services:
       - --searchPath=/changesets
       - --changelog-file=master.xml
       - --driver=org.postgresql.Driver
-      - --url=jdbc:postgresql://postgresql:5432/${POSTGRES_DB}
-      - --username=${POSTGRES_USER}
-      - --password=${POSTGRES_PASSWORD}
+      - --url=jdbc:postgresql://postgresql:5432/scrapper
+      - --username=robert
+      - --password=robert
       - update
     volumes:
       - ./migrations:/changesets
