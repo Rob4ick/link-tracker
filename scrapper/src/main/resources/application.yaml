@@ -1,14 +1,25 @@
 app:
-  github-token: ${GITHUB_TOKEN} # env variable
+  github:
+    access-token: ${GITHUB_TOKEN} # env variable
+    api-url: https://api.github.com/repos/
+
   stackoverflow:
     key: ${SO_TOKEN_KEY}
     access-token: ${SO_ACCESS_TOKEN}
+    api-url: https://api.stackexchange.com/2.3/questions
+
+update-service:
+  batch-size: 100
 
 spring:
   application:
     name: Scrapper
   liquibase:
     enabled: false
+  datasource:
+    url: jdbc:postgresql://localhost:5433/${POSTGRES_DB}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
   jpa:
     hibernate:
       ddl-auto: validate
@@ -16,6 +27,12 @@ spring:
 
 server:
   port: 8081
+
+scrapper-client:
+  base-url: http://localhost:8080/updates
+
+scheduler:
+  update-rate: 10000
 
 springdoc:
   swagger-ui:

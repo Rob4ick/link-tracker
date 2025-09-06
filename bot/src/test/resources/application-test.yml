@@ -1,0 +1,11 @@
+telegram:
+  bot:
+    token: "test-token"
+
+some:
+  test:
+    property: true
+
+spring:
+  main:
+    lazy-initialization: true
